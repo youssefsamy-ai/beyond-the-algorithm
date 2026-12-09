@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the Algorithm</title>
+<meta name="description" content="When Artificial Intelligence Meets Human Intelligence: The Humans Experiment. A class digital exhibition comparing AI-generated accounts with lived experience across three galleries.">
+<meta name="theme-color" content="#0d0e11">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body data-root="" data-page="home">
+<header class="site-header"></header>
+
+<main id="main">
+  <section class="band" aria-labelledby="hero-title" style="padding-top:0">
+    <div class="wrap hero">
+      <div>
+        <p class="kicker enter">A class digital exhibition · Beyond the Algorithm</p>
+        <h1 id="hero-title" class="enter d2">When Artificial Intelligence Meets Human Intelligence</h1>
+        <p class="sub enter d3">The Humans Experiment</p>
+        <p class="hook enter d3">Three voices. One question: who gets the story right?</p>
+        <div class="row enter d4">
+          <a class="btn primary" href="#galleries">Enter the Experiment <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn" href="#process">Understand the Process</a>
+        </div>
+      </div>
+
+      <figure class="stage enter d3" aria-label="Three voices describe the same campus: AI 1, the human student, and AI 2" style="margin:0">
+        <svg class="streams" viewBox="0 0 500 510" aria-hidden="true">
+          <path class="stream" d="M120 120 C 220 180, 200 300, 300 470" stroke="var(--ai1)"/>
+          <path class="stream" d="M250 260 C 270 330, 280 400, 300 470" stroke="var(--human)" style="animation-duration:5s"/>
+          <path class="stream" d="M420 330 C 380 380, 330 420, 300 470" stroke="var(--ai2)" style="animation-duration:7s"/>
+          <circle cx="300" cy="474" r="7" fill="var(--accent)"/>
+        </svg>
+        <div class="panel p-ai1"><span class="vtag ai1">AI 1</span><p>“the lines on the ground don’t really help me because I can’t rely on visual cues”</p></div>
+        <div class="panel p-human on-paper"><span class="vtag human">HUMAN</span><p>“point number 6 is exactly in front of the main gate of the library.”</p></div>
+        <div class="panel p-ai2"><span class="vtag ai2">AI 2</span><p>“They actually confuse me… they’re just patterns on the ground”</p></div>
+        <figcaption class="sr">Quotes from The Listening Room gallery: the same guiding lines, described three ways.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band" id="experiment" aria-labelledby="exp-h" data-reveal>
+    <div class="wrap split">
+      <div>
+        <p class="kicker">The experiment</p>
+        <h2 id="exp-h">Does sounding human mean understanding a human?</h2>
+        <div id="intro" class="lede"></div>
+      </div>
+      <div>
+        <p class="vision" id="vision"></p>
+        <div class="central on-paper"><h3>The question at the centre</h3><p id="central"></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="process" aria-labelledby="proc-h" data-reveal>
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">The process</p><h2 id="proc-h">Four steps, the same in every gallery</h2></div>
+        <p class="muted">Select a step to see what the teams did at that stage.</p>
+      </div>
+      <ol class="timeline" role="tablist" aria-label="Experiment steps" id="timeline"></ol>
+      <div class="step-panel" id="step-panel" role="tabpanel" tabindex="0" aria-live="polite"></div>
+      <div class="ba" id="ba"></div>
+    </div>
+  </section>
+
+  <section class="band" id="galleries" aria-labelledby="gal-h" data-reveal>
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">Explore the projects</p><h2 id="gal-h">Three galleries, three issues</h2></div>
+        <p class="muted" id="scope"></p>
+      </div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="band" id="voices" aria-labelledby="voi-h" data-reveal>
+    <div class="wrap">
+      <p class="kicker">The three voices</p>
+      <h2 id="voi-h">Who is speaking, and when?</h2>
+      <div class="voices">
+        <div class="vlist" role="tablist" aria-label="Voices" id="vlist"></div>
+        <div class="vdetail" id="vdetail" role="tabpanel" tabindex="0" aria-live="polite"></div>
+      </div>
+      <p class="note-card" id="voices-note"></p>
+    </div>
+  </section>
+
+  <section class="band" id="testing" aria-labelledby="test-h" data-reveal>
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">What are we testing?</p><h2 id="test-h">Six questions we asked of every gallery</h2></div>
+        <p class="muted">Open a question to see where to look for it.</p>
+      </div>
+      <div class="acc" id="acc"></div>
+      <p class="caveat" id="caveat"></p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="close-h" data-reveal>
+    <div class="wrap closing">
+      <div>
+        <p class="kicker">Your turn</p>
+        <h2 id="close-h">Explore. Compare. Decide what deserves your trust.</h2>
+        <p class="lede">Start with any gallery. Each ends by asking what you noticed, and none of them expects a particular answer.</p>
+      </div>
+      <div class="row">
+        <a class="btn primary" href="letters-between-two-worlds/">Begin with the first gallery</a>
+        <a class="btn" href="#galleries">Choose a project</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"></footer>
+
+<script src="assets/data/exhibition.js"></script>
+<script src="assets/data/driveAssets.js"></script>
+<script src="assets/data/galleries.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>

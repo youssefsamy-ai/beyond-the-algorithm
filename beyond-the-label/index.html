@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the Label</title>
+<meta name="description" content="Gallery 3 of Beyond the Algorithm: gender and class stereotypes. The Mirror of Labels, two AI interviews and a real scholarship student's account.">
+<meta name="theme-color" content="#0d0e11">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/gallery.css">
+</head>
+<body data-root="../" data-page="beyond-the-label" class="g-label">
+<header class="site-header"></header>
+
+<main id="main">
+  <section class="g-hero band" aria-labelledby="g-title">
+    <div class="wrap">
+      <div>
+        <p class="crumbs" data-fill="crumbs"></p>
+        <p class="topic" data-fill="topic"></p>
+        <h1 id="g-title" data-fill="title">Beyond the Label</h1>
+        <p class="lede" data-fill="hero"></p>
+        <div class="row" style="margin-top:24px">
+          <a class="btn primary" href="#mirror">Step up to the mirror</a>
+          <a class="btn" href="#interview">Compare the answers</a>
+        </div>
+        <div class="facts" data-fill="facts"></div>
+      </div>
+      <div class="g-art" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a6170"/><stop offset=".45" stop-color="#23262d"/><stop offset="1" stop-color="#4a505d"/></linearGradient></defs>
+          <rect x="70" y="20" width="260" height="360" rx="130" fill="#2a2d33"/>
+          <rect x="84" y="34" width="232" height="332" rx="116" fill="url(#m)"/>
+          <path d="M150 60 L110 330 M210 50 L170 350" stroke="#ffffff1c" stroke-width="16"/>
+          <path d="M200 160 a34 34 0 1 1 0.1 0 M140 330 q60-110 120 0" fill="#ffffff22"/>
+          <g transform="translate(96 110) rotate(-7)"><rect width="132" height="34" rx="3" fill="#f1cf4a"/><text x="12" y="23" font-family="JetBrains Mono,monospace" font-weight="700" font-size="15" fill="#1c1a17">“SO DIFFERENT”</text></g>
+          <g transform="translate(214 186) rotate(6)"><rect width="104" height="34" rx="3" fill="#f1cf4a"/><text x="12" y="23" font-family="JetBrains Mono,monospace" font-weight="700" font-size="15" fill="#1c1a17">US vs THEM</text></g>
+          <g transform="translate(112 252) rotate(-3)"><rect width="140" height="34" rx="3" fill="none" stroke="#f1cf4a" stroke-dasharray="5 4"/><text x="12" y="23" font-family="Fraunces,serif" font-style="italic" font-size="16" fill="#f3eee3">a person</text></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="issue" aria-labelledby="issue-h" data-reveal>
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">The issue</p><h2 id="issue-h">A label arrives first</h2></div>
+        <div class="lede" data-fill="issue"></div>
+      </div>
+      <div data-fill="prompts"></div>
+    </div>
+  </section>
+
+  <section class="band" id="process" aria-labelledby="proc-h" data-reveal>
+    <div class="wrap">
+      <p class="kicker">The process</p>
+      <h2 id="proc-h">How this team ran the experiment</h2>
+      <div data-fill="process"></div>
+    </div>
+  </section>
+
+  <section class="band" id="mirror" aria-labelledby="mir-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">The installation</p><h2 id="mir-h">The Mirror of Labels</h2></div>
+        <p class="muted">Every label here appears in the group's own material. Peel one off to see where it came from and what the evidence says behind it.</p>
+      </div>
+      <div class="mirror-wrap">
+        <div class="mirror" id="mirror-tags" role="group" aria-label="Labels on the mirror">
+          <svg class="silhouette" viewBox="0 0 200 220" aria-hidden="true"><circle cx="100" cy="60" r="44" fill="#fff"/><path d="M10 220 q90-150 180 0z" fill="#fff"/></svg>
+        </div>
+        <div class="label-detail" id="label-detail" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="interview" aria-labelledby="int-h" data-reveal>
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">The comparison</p><h2 id="int-h">Same six questions, three voices</h2></div>
+        <p class="muted">AI 1 had only the questions and a little information about the student. AI 2 had the real facts. The human answers are in the interview video.</p>
+      </div>
+      <div class="qa-nav" role="tablist" aria-label="Interview questions" id="qa-nav"></div>
+      <div id="qa" role="tabpanel" tabindex="0"></div>
+    </div>
+  </section>
+
+  <section class="band" id="differences" aria-labelledby="diff-h" data-reveal>
+    <div class="wrap">
+      <p class="kicker">The group's notes</p>
+      <h2 id="diff-h">What changed, and what only humans noticed</h2>
+      <div class="diff" id="diff"></div>
+    </div>
+  </section>
+
+  <section class="band" id="lenses" aria-labelledby="lens-h" data-reveal>
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">Five lenses</p><h2 id="lens-h">The group's evidence chart</h2></div>
+        <p class="muted">The first three columns are the group's chart, word for word. The last column quotes their magazine article.</p>
+      </div>
+      <div data-fill="lenses"></div>
+    </div>
+  </section>
+
+  <section class="band" id="article" aria-labelledby="mag-h" data-reveal>
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">The Third Voice</p><h2 id="mag-h">The magazine article</h2></div>
+        <p class="muted">The group's article, reproduced in full from their folder.</p>
+      </div>
+      <div id="mag"></div>
+    </div>
+  </section>
+
+  <section class="band" id="bias" aria-labelledby="bias-h" data-reveal>
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">Separate experiment</p><h2 id="bias-h">The matched-prompt bias test</h2></div>
+        <p class="muted">The same neutral job-description prompt, run three times in fresh chats with each of two genders. Six outputs. Kept separate from AI 1 and AI 2.</p>
+      </div>
+      <div id="biasbox"></div>
+    </div>
+  </section>
+
+  <section class="band" id="action" aria-labelledby="act-h" data-reveal>
+    <div class="wrap">
+      <p class="kicker">Action</p>
+      <h2 id="act-h">Recommendation and campaign</h2>
+      <div id="campaign"></div>
+    </div>
+  </section>
+
+  <section class="band" id="sources" aria-labelledby="src-h" data-reveal>
+    <div class="wrap split">
+      <div>
+        <p class="kicker">Sources and credits</p>
+        <h2 id="src-h">Where this comes from</h2>
+        <div data-fill="sources"></div>
+        <p class="muted" style="margin-top:18px" data-fill="credits"></p>
+      </div>
+      <div data-fill="consent"></div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="reflect-h" data-reveal>
+    <div class="wrap reflect" data-fill="reflection"></div>
+  </section>
+
+  <section class="band" aria-labelledby="cont-h">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="kicker">Continue exploring</p><h2 id="cont-h">Two more galleries</h2></div>
+        <div class="row"><a class="btn" href="../"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg> Back to the exhibition</a></div>
+      </div>
+      <div class="continue" data-fill="continue"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer"></footer>
+
+<script src="../assets/data/exhibition.js"></script>
+<script src="../assets/data/driveAssets.js"></script>
+<script src="../assets/data/galleries.js"></script>
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/gallery-common.js"></script>
+<script src="../assets/js/label.js"></script>
+</body>
+</html>
