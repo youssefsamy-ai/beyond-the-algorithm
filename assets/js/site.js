@@ -131,30 +131,11 @@
     return html + (meta.length ? '<div class="media-meta">' + meta.join("<span aria-hidden=\"true\">·</span>") + "</div>" : "");
   };
 
-  /* ---------- gallery art (small SVG scenes) ---------- */
-  B.art = function (motif) {
-    if (motif === "letters") {
-      var env = "";
-      for (var r = 0; r < 3; r++) for (var c = 0; c < 5; c++) {
-        var x = 18 + c * 78 + (r % 2) * 20, y = 22 + r * 62, rot = ((c * 7 + r * 5) % 9) - 4, open = (r === 1 && c === 2);
-        env += '<g transform="translate(' + x + " " + y + ") rotate(" + rot + ' 32 21)"><rect width="64" height="42" rx="3" fill="' + (open ? "#f3eee3" : "#e3d9c6") + '"/><path d="M0 0 L32 ' + (open ? -20 : 22) + ' L64 0" fill="none" stroke="#b9ab92" stroke-width="1.5"/>' + (open ? "" : '<circle cx="32" cy="24" r="5" fill="#c4553f"/>') + "</g>";
-      }
-      return '<svg viewBox="0 0 420 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="420" height="220" fill="#2a1d17"/>' + env + "</svg>";
-    }
-    if (motif === "listening") {
-      var dots = "", wave = "";
-      for (var i = 0; i < 26; i++) for (var j = 0; j < 4; j++) dots += '<circle cx="' + (10 + i * 16) + '" cy="' + (168 + j * 12) + '" r="3" fill="#5cc8b8" opacity="' + (j === 1 || j === 2 ? .9 : .35) + '"/>';
-      for (var k = 0; k < 60; k++) { var hgt = 8 + Math.abs(Math.sin(k * .55) * 46) * (k % 3 ? 1 : .6); wave += '<rect x="' + (12 + k * 6.6) + '" y="' + (84 - hgt / 2) + '" width="3" height="' + hgt + '" rx="1.5" fill="#5cc8b8"/>'; }
-      return '<svg viewBox="0 0 420 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="420" height="220" fill="#0f2424"/>' + wave + dots + "</svg>";
-    }
-    var labels = [["NERD", 40, 40, -8], ["US vs THEM", 210, 60, 6], ["SHY", 90, 140, 4], ["“SO DIFFERENT”", 220, 150, -5], ["BOOK PERSON", 30, 92, 3]];
-    var l = labels.map(function (t) { return '<g transform="translate(' + t[1] + " " + t[2] + ") rotate(" + t[3] + ')"><rect width="' + (t[0].length * 11 + 22) + '" height="30" rx="3" fill="#f1cf4a"/><text x="11" y="20" font-family="JetBrains Mono,monospace" font-size="14" font-weight="700" fill="#1c1a17">' + t[0] + "</text></g>"; }).join("");
-    return '<svg viewBox="0 0 420 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="mir" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#3a3f4a"/><stop offset=".5" stop-color="#20232a"/><stop offset="1" stop-color="#454b57"/></linearGradient></defs><rect width="420" height="220" fill="#16181d"/><rect x="20" y="14" width="380" height="192" rx="96" fill="url(#mir)" stroke="#6b7180"/><path d="M120 30 L60 190 M200 26 L150 196" stroke="#ffffff22" stroke-width="10"/>' + l + "</svg>";
-  };
-
+  /* Gallery art (B.art) and step icons (B.stepIcon) live in assets/js/art.js. */
   B.galleryCard = function (g) {
-    var accent = { letters: "var(--letters)", listening: "var(--listening)", label: "var(--label)" }[g.motif];
-    return '<article class="gcard" style="--card-accent:' + accent + '"><div class="art">' + B.art(g.motif) + '</div><div class="body">' +
+    var accent = { letters: "var(--coral)", listening: "var(--teal)", label: "var(--mustard)" }[g.motif];
+    var ink = { letters: "#b23c27", listening: "#0b6f63", label: "#8a5a00" }[g.motif];
+    return '<article class="gcard" style="--card-accent:' + accent + ';--card-ink:' + ink + '"><div class="art">' + B.art(g.motif) + '</div><div class="body">' +
       '<div class="topic">' + esc(g.topic) + "</div>" +
       '<h3><a href="' + root + g.slug + '/">' + esc(g.title) + "</a></h3>" +
       "<p>" + esc(g.card) + "</p>" +
@@ -201,7 +182,7 @@
   B.processList = function (g) {
     var keys = ["ask", "discover", "challenge", "third"];
     return '<ol class="process-g">' + B.exhibition.process.map(function (p, i) {
-      return '<li><span class="n">' + p.n + "</span><h3>" + esc(p.title) + "</h3><p>" + esc(p.short) + '</p><p class="field">' + esc(g.fieldwork[keys[i]]) + "</p></li>";
+      return '<li><div class="ph-top">' + (B.stepIcon ? B.stepIcon(keys[i]) : "") + '<span class="n">' + p.n + "</span></div><h3>" + esc(p.title) + "</h3><p>" + esc(p.short) + '</p><p class="field">' + esc(g.fieldwork[keys[i]]) + "</p></li>";
     }).join("") + "</ol>";
   };
 

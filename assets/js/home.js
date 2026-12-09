@@ -11,7 +11,7 @@
   /* timeline */
   var tl = $("#timeline"), panel = $("#step-panel"), cur = 0;
   tl.innerHTML = E.process.map(function (p, i) {
-    return '<li role="presentation"><button class="step-btn" role="tab" id="step-' + p.id + '" aria-controls="step-panel" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '"><span class="num">' + p.n + '</span><span class="t">' + esc(p.title) + '</span><span class="s">' + esc(p.short) + "</span></button></li>";
+    return '<li role="presentation"><button class="step-btn" role="tab" id="step-' + p.id + '" aria-controls="step-panel" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '"><span class="num">' + B.stepIcon(p.id) + '<em>' + p.n + '</em></span><span class="t">' + esc(p.title) + '</span><span class="s">' + esc(p.short) + "</span></button></li>";
   }).join("");
   var steps = $$(".step-btn", tl);
   function showStep(i) {
@@ -66,4 +66,26 @@
   $("#acc").innerHTML = E.questions.map(function (q, i) {
     return '<details><summary><span class="q-n">Q' + (i + 1) + "</span><span>" + esc(q.q) + '</span><span class="i" aria-hidden="true">' + B.icon.plus + "</span></summary><p>" + esc(q.a) + "</p></details>";
   }).join("");
+  /* "Who said it?": three descriptions of the same guiding lines (The Listening Room gallery) */
+  var who = [
+    { id: "human", q: "point number 6 is exactly in front of the main gate of the library.", note: "The real student. She uses the guiding lines to find her way." },
+    { id: "ai2", q: "They actually confuse me… they’re just patterns on the ground", note: "AI 2, after it was given the facts. It still reversed her view of the lines." },
+    { id: "ai1", q: "the lines on the ground don’t really help me because I can’t rely on visual cues", note: "AI 1, before any research. It guessed the lines were useless to her." }
+  ];
+  var wc = $("#who-cards");
+  if (wc) {
+    wc.innerHTML = who.map(function (w, i) {
+      return '<button type="button" class="who-card" aria-expanded="false" aria-controls="who-a' + i + '" data-v="' + w.id + '">' +
+        '<span class="who-n" aria-hidden="true">0' + (i + 1) + '</span><span class="who-q">“' + esc(w.q) + '”</span>' +
+        '<span class="who-hint">Who said this? <b>Turn over</b></span>' +
+        '<span class="who-a" id="who-a' + i + '" aria-live="polite"></span></button>';
+    }).join("");
+    $$(".who-card", wc).forEach(function (b, i) {
+      b.addEventListener("click", function () {
+        var open = b.getAttribute("aria-expanded") !== "true";
+        b.setAttribute("aria-expanded", open);
+        $(".who-a", b).innerHTML = open ? B.vtag(who[i].id) + "<span>" + esc(who[i].note) + "</span>" : "";
+      });
+    });
+  }
 })();
