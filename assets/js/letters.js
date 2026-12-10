@@ -26,11 +26,11 @@
       var photo = "";
       if (l.photoId) {
         var p = B.asset(slug, l.photoId);
-        if (p && p.driveId && p.consent !== false) photo = '<figure class="photo"><img alt="Photo of Rani from the group\'s project folder" loading="lazy" src="https://drive.google.com/thumbnail?id=' + esc(p.driveId) + '&sz=w800" onerror="this.closest(\'figure\').outerHTML=\'<p class=&quot;ph&quot;>Photo available in the project\\\'s Drive folder (not publicly shared).</p>\'"><figcaption>Rani</figcaption></figure>';
+        if (p && p.src && p.consent !== false) photo = '<figure class="photo"><img alt="Rani smiling in an embroidered green dress and a gold headdress with red tassels, beside red and gold carved doors" loading="lazy" src="' + esc(B.assetUrl(p)) + '"><figcaption>Rani</figcaption></figure>';
       }
       html = '<div class="grid2"><div><p style="font-family:var(--serif);font-size:17px">' + esc(l.note) + "</p>" + B.media(a, { label: l.title }) +
         '<p class="aside-title" style="margin-top:22px;font:700 13px var(--sans);color:var(--paper-muted)">Details the group noted in this recording</p><ul class="ex">' + l.excerpts.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
-        '<div style="margin-top:18px">' + B.placeholder("Transcript not yet provided", " The group can add one in assets/data/driveAssets.js (" + l.mediaId + " → transcript).") + "</div></div>" +
+        '<div style="margin-top:18px">' + B.placeholder("Transcript not yet provided") + "</div></div>" +
         "<div>" + (photo || "") + (l.id !== "human" ? '<p class="hand" style="margin-top:0">' + (l.id === "ai1" ? "written before listening" : "written after the facts") + "</p>" : "") + "</div></div>";
     }
     box.innerHTML = '<article class="letter on-paper" aria-labelledby="letter-h"><button class="btn small close" type="button" style="color:var(--paper-ink);border-color:#b9ae9a">Close letter</button>' +
@@ -40,16 +40,8 @@
   }
   envs.forEach(function (e) { e.addEventListener("click", function () { if (e.getAttribute("aria-expanded") === "true") { box.innerHTML = ""; e.setAttribute("aria-expanded", "false"); return; } open(e.dataset.id, e); }); });
 
-  /* the students' commentary */
+  /* the students' commentary, one paragraph per slide */
   var tv = g.thirdVoice;
-  $("#essay").innerHTML = '<article class="essay fold on-paper" id="essay-body"><p class="by">' + B.vtag("third", "THIRD VOICE") + " Written by the Gallery 1 team</p><h3>" + esc(tv.heading) + "</h3>" +
-    tv.paragraphs.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + '</article><div class="row" style="margin-top:16px"><button class="btn" type="button" id="essay-toggle" aria-expanded="false" aria-controls="essay-body">Read the full analysis</button></div>';
-  $("#essay-toggle").addEventListener("click", function () {
-    var e = $("#essay-body"), o = e.classList.toggle("fold");
-    this.setAttribute("aria-expanded", !o); this.textContent = o ? "Read the full analysis" : "Show less";
-  });
-
-  /* action */
-  $("#proposal").innerHTML = '<div class="reco"><div class="mark">' + B.icon.flag + '</div><div><p class="kicker" style="margin-bottom:8px">Planned action</p><h3>' + esc(g.recommendationPlan) + "</h3>" +
-    (g.recommendation ? "<p>" + esc(g.recommendation) + "</p>" : B.placeholder("Bilingual proposal to be added", " When the team adds its English and Arabic proposal to the Drive folder, paste both versions into assets/data/galleries.js (recommendation).")) + "</div></div>";
+  B.slides($("#essay"), { key: "commentary", mast: "THIRD VOICE", sub: g.title + " · Written by the Gallery 1 team",
+    labels: tv.labels, paragraphs: tv.paragraphs, quotes: tv.quotes, endLabel: "Your turn", endHref: "#reflect" });
 })();

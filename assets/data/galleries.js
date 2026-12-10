@@ -1,5 +1,5 @@
 /* Gallery content. Everything quoted here comes from the groups' own files
-   (slides, Drive documents). `null` or "" = not supplied yet: the page shows
+   (slides and written documents). `null` or "" = not supplied yet: the page shows
    a clearly labelled placeholder instead. */
 window.BTA = window.BTA || {};
 
@@ -26,10 +26,18 @@ BTA.galleries = [
       ask: "Assigned prompt from the brief: a 120-word fictional letter from a campus worker. The group recorded “AI draft 1”: the AI persona given the same prompt and questions as Rani, without further details.",
       discover: "The brief asks teams to observe overlooked contributions without photographing people, read two credible sources on work and dignity, and consult an approved adult or a published first-person account. The group recorded a podcast with Rani and drew on student stories published on the AUC website.",
       challenge: "The group fed AI facts from Rani's podcast, then tried again adding general facts from stories shared online on the AUC website, such as “AUC is a place that is very welcoming for everyone” and “The language is never a barrier in AUC”.",
-      third: "The group's written analysis (below) compares the drafts with Rani's podcast. The brief's action is a bilingual proposal for one participant-informed improvement."
+      third: "The group's written analysis (below) compares the drafts with Rani's podcast."
     },
     thirdVoice: {
-      heading: "Milestone project: the group's analysis",
+      /* labels: navigation only. quotes: exact words from the matching paragraph. */
+      labels: ["Introduction", "AI draft 1 and Rani", "AI draft 2", "What this shows", "Conclusion"],
+      quotes: [
+        "its description of diaspora students was so general that it could fit in any country or any university",
+        "It feels as though anyone who has not even experienced these things can know this information.",
+        "Only the real student showed us what being a diaspora student in Egypt really feels like.",
+        "AI can sound convincing while relying on stereotypes, general knowledge, or invented details.",
+        "what makes each person's experience unique is not only what they say but also how they feel, react, and express themselves"
+      ],
       paragraphs: [
         "In the project entitled “WHEN HUMAN INTELLIGENCE MEETS AI INTELLIGENCE: THE HUMAN EXPERIMENT,” we were working together as a class to discover what is missing in AI when it comes to sharing real lived experience. Under the theme of social injustice, our group studied the injustice international students encounter when they first come to Egypt. We made a podcast with a diaspora international student called Rani, and then, we asked AI to act as her twice in order to compare its answers to Rani’s. The first time we fed it the same prompt and questions we gave Rani without any further details. The second time, we fed it with supplementary facts we gathered from the podcast we made with Rani and from other students who shared similar experiences online on the AUC website. After analyzing the differences, we found that even when AI shared specific details, its description of diaspora students was so general that it could fit in any country or any university.",
         "Listening to the human version of the podcast and comparing it with the first AI draft we made, there was a huge difference between them. In the human draft, we were astonished by how lovely and lively Rani is, and how that showed in the way she talked about her own experiences. She was extremely funny and, at the same time, curious about the idea of the project. She also described some answers in a funny way, such as how she explained the driving in California with funny sounds to enable us to picture everything clearly. Unlike the popular opinions and stereotypes, she said that the weather in Egypt is very similar to that in California. She also mentioned that she was the one to blame when she got conned by a young child when buying hangers, which was not expected at all. The way she also used Arabic words while expressing herself, namely ” el kahera helwa be naseha”, was a piece of evidence that she lived in Egypt and acquired some language, which is usually the case when a person travels to a country s/he does not speak its language. That was not the case with AI, which was detached from language and culture. On the other hand, the AI version had a slow and boring tone, which made engaging with what it was saying nearly impossible. Most of its answers showed that it faced a problem at first, but later it adapted, following a list of solutions, and this was absolutely evident when the AI persona was answering the questions about the driving and the scamming. AI said that traffic seems like a problem, especially for those who like to stick to organized driving, yet it learned to be patient and to stay alert. It used the same method when describing the time it got scammed as it did not know the Egyptian prices, but it said that now it asks Egyptians beforehand. However, when giving this answer, the AI persona used a very human-like sentence as if it was really thinking about it or even giving itself more time to remember, which was “just checking one”. It said that before giving an answer to the question we asked about getting scammed, and that honestly surprised us. Adding to that, AI gave us details that are so general. It feels as though anyone who has not even experienced these things can know this information. For example, AI mentions that, in the university, it navigates between different languages and cultures. However, it does not state what these languages and cultures are. On the other hand, the real student we interviewed, Rani, was more specific as she told us that she met people from different countries, such as Indonesia, Sudan, and Gulf countries.",
@@ -82,12 +90,6 @@ BTA.galleries = [
         judgment: "“AI can sound convincing while relying on stereotypes, general knowledge, or invented details.”"
       }
     },
-    recommendation: null,
-    recommendationPlan: "A bilingual (English / Arabic) proposal for one participant-informed improvement, shared through an instructor-approved channel.",
-    sources: [
-      { text: "Group podcast with Rani (Drive: “Rani's podcast”)." },
-      { text: "Student stories published on the AUC website (cited by the group; exact pages to be added)." }
-    ],
     credits: "Gallery 1 team",
     reflection: "Whose contribution might go unnoticed in an ordinary day?"
   },
@@ -98,7 +100,7 @@ BTA.galleries = [
     title: "The Listening Room",
     topic: "Disability and access",
     installation: "The Campus AI Has Never Walked Through",
-    product: "Podcast or video and route map",
+    product: "Podcast episode and magazine article",
     motif: "listening",
     card: "A visually impaired student walks a campus that an AI has only read about. Hear the same questions answered three times, and decide who knew the way.",
     hero: "A campus an AI has never walked through. One real student, one AI guess, one AI with the facts. Listen to all three.",
@@ -153,10 +155,6 @@ BTA.galleries = [
     },
     recommendation: "AUC should keep banners and event equipment off walking paths and guiding lines.",
     recommendationWhy: "She told the group the banners are “very huge” and easy to walk into, and the 2024 AUC thesis reports that a visually impaired student was knocked down by a banner on campus.",
-    sources: [
-      { text: "Alghurabi, G. (2024). Educational Experiences of Students with Visual Impairments in Higher Education: A Case Study of a Private University [Master's thesis, The American University in Cairo]. AUC Knowledge Fountain.", url: "https://fount.aucegypt.edu/etds/2322" },
-      { text: "Group interview with a visually impaired third-year AUC student (19:48), shared with permission; the student is not named here." }
-    ],
     credits: "Gallery 2 team: Lojain, Nour, Youssef Samy and Hussein",
     reflection: "Which barrier would you have walked past without noticing?"
   },
@@ -223,7 +221,15 @@ BTA.galleries = [
         behind: "AI 2: “said in a tone that isn't entirely a compliment.” A compliment can still be a label." }
     ],
     article: {
-      title: "When artificial intelligence meets human intelligence: humans experiment — Beyond the Label",
+      /* labels: navigation only. quotes: exact words from the matching paragraph. */
+      labels: ["Introduction", "AI 1 and the human version", "AI 2: the second try", "What this shows", "Conclusion"],
+      quotes: [
+        "it missed the deep discrimination and the real anger that the student we interviewed described",
+        "classmates had said openly, “They are so different.”",
+        "fitting in sometimes asks for a price I’m not willing to pay",
+        "It also misses the sting of real words, the anger",
+        "AI gives a softer and more general story than the truth"
+      ],
       paragraphs: [
         "Our group studied the effect of prompts on AI’s outputs. We researched the injustice that scholarship students encounter due to some stereotypes stuck to them, which is unfair because it negatively impacts their self-esteem and complicates their communication with others. We prompted AI twice differently and compared the two outputs with a real person’s response to our interview questions, which were to investigate how challenging stereotypes affect scholarship students. The main purpose of this project is to critically evaluate the difference between AI’s output and human responses and to recommend what AI should do while what should remain human-made. We found that AI can describe the general experience of scholarship students in a believable way, but it missed the deep discrimination and the real anger that the student we interviewed described.",
         "The first prompt was basic, with only the interview questions and a little information about the real person we interviewed. Not only did we find that AI was paraphrasing the prompt, but it also guessed or faked some feelings to try to make it more concise. Moreover, AI 1 said, “I haven’t experienced them as hostile or constant,” and described the stereotypes as “usually subtle.” However, when we talked to a first-year scholarship student, we found that classmates had said openly, “They are so different.” This illustrates that AI’s examples were too generic without any sufficient details, which made them seem too AI-generated.",
@@ -250,13 +256,7 @@ BTA.galleries = [
       onlyHumans: "Human experience and safe zone"
     },
     recommendation: "Do not depend on AI to give its output about sensitive or emotional topics.",
-    biasTest: null,
     campaign: null,
-    sources: [
-      { text: "Group interview (video) with a first-year scholarship student." },
-      { text: "Two credible sources on occupational stereotypes (to be added)." },
-      { text: "10 examples of stereotypes in public media (to be added)." }
-    ],
     credits: "Gallery 3 team",
     reflection: "What assumption might you be making before you know someone's story?"
   }

@@ -2,7 +2,7 @@
    - questions: three of the 13 interview questions (Interview_Questions_13.txt),
      chosen because the group's article compares all three voices on them.
      Change `number`/`text` to feature different questions.
-   - Each source has ONE combined recording (see driveAssets.js). For each
+   - Each source has ONE combined recording (see mediaAssets.js). For each
      question, `start`/`end` (seconds) jump to that answer. Leave them null
      when the timestamp has not been mapped yet.
    - transcript: exact lines for that question only. Empty array = "Transcript

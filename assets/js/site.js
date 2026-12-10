@@ -88,47 +88,88 @@
 
   /* ---------- media ---------- */
   B.asset = function (slug, id) {
-    var g = B.drive[slug]; if (!g) return null;
+    var g = B.media_library[slug]; if (!g) return null;
     return g.media.find(function (m) { return m.id === id; }) || null;
   };
-  B.assetUrl = function (a) {
-    if (!a) return "";
-    if (a.src) return root + a.src;
-    if (a.driveUrl) return a.driveUrl;
-    if (a.driveId) return "https://drive.google.com/file/d/" + a.driveId + "/view";
-    return "";
-  };
-  /* Returns player HTML. Local files use native players (no autoplay).
-     Drive files use Drive's preview iframe, plus an "Open in Google Drive" link. */
+  B.assetUrl = function (a) { return a && a.src ? root + a.src : ""; };
+  /* Returns player HTML for a file hosted in /media (never autoplays), or an honest empty space. */
   B.media = function (a, opts) {
     opts = opts || {};
-    if (!a || (!a.src && !a.driveId)) {
-      return B.placeholder((a && a.title ? a.title + ": " : "") + "recording to be added", " Add the file to the gallery's Drive folder and its id in assets/data/driveAssets.js.");
-    }
+    if (!a || !a.src) return B.placeholder((a && a.title ? a.title + ": " : "") + "recording to be added");
     if (a.consent === false) {
       return '<div class="ph">' + icon.lock + "<div><strong>Recording held back</strong> Public-sharing permission for this recording has not been confirmed.</div></div>";
     }
-    var label = esc(opts.label || a.title);
-    var html;
-    if (a.src) {
-      var url = esc(root + a.src);
-      if (a.kind === "video") {
-        html = '<div class="player"><video controls preload="metadata" playsinline aria-label="' + label + '" src="' + url + '">' +
-          (a.captionsUrl ? '<track kind="captions" srclang="en" label="English" src="' + esc(root + a.captionsUrl) + '" default>' : "") +
-          "Your browser cannot play this video. <a href=\"" + url + "\">Download it</a>.</video></div>";
-      } else {
-        html = '<div class="player audio"><audio controls preload="metadata" aria-label="' + label + '" src="' + url + '"' + (opts.audioId ? ' id="' + esc(opts.audioId) + '"' : "") + ">Your browser cannot play this audio. <a href=\"" + url + "\">Download it</a>.</audio></div>";
-      }
+    var label = esc(opts.label || a.title), url = esc(root + a.src), html;
+    if (a.kind === "video") {
+      html = '<div class="player"><video controls preload="metadata" playsinline aria-label="' + label + '" src="' + url + '">' +
+        (a.captionsUrl ? '<track kind="captions" srclang="en" label="English" src="' + esc(root + a.captionsUrl) + '" default>' : "") +
+        "Your browser cannot play this video. <a href=\"" + url + "\">Download it</a>.</video></div>";
     } else {
-      var h = a.kind === "video" ? "min(56vw,420px)" : (a.kind === "image" ? "380px" : "96px");
-      html = '<div class="player' + (a.kind === "audio" ? " audio" : "") + '"><iframe title="' + label + ' (Google Drive player)" loading="lazy" allow="autoplay" style="height:' + h + '" src="https://drive.google.com/file/d/' + esc(a.driveId) + '/preview"></iframe></div>';
+      html = '<div class="player audio"><audio controls preload="metadata" aria-label="' + label + '" src="' + url + '"' + (opts.audioId ? ' id="' + esc(opts.audioId) + '"' : "") + ">Your browser cannot play this audio. <a href=\"" + url + "\">Download it</a>.</audio></div>";
     }
     var meta = [];
     if (a.duration) meta.push("Length " + esc(a.duration));
-    if (a.driveId) meta.push('<a href="https://drive.google.com/file/d/' + esc(a.driveId) + '/view" target="_blank" rel="noopener">Open recording in Google Drive ' + icon.ext + "</a>");
-    if (a.driveId) meta.push("If the player stays blank, the file is not shared publicly; use the Drive link.");
-    if (a.kind === "video" && !a.captionsUrl && a.src) meta.push("Captions not yet provided");
+    if (a.kind === "video" && !a.captionsUrl) meta.push("Captions not yet provided");
     return html + (meta.length ? '<div class="media-meta">' + meta.join("<span aria-hidden=\"true\">·</span>") + "</div>" : "");
+  };
+
+  /* ---------- article slides: one paragraph per slide, in the magazine frame ----------
+     o = { key, sub, labels[], paragraphs[], quotes[], endLabel, endHref }.
+     `labels` are navigation labels only; paragraphs and quotes are the group's own words. */
+  B.jumpTo = function (el) {
+    function jump() { el.scrollIntoView({ behavior: "instant", block: "start" }); }
+    setTimeout(jump, 50);
+    if (document.readyState !== "complete") window.addEventListener("load", function () { setTimeout(jump, 50); }, { once: true });
+  };
+  B.slides = function (el, o) {
+    var n = o.paragraphs.length, cur = -1, seen = {};
+    el.innerHTML =
+      '<div class="mag-top"><div><div class="mag-mast">THE HUMAN EXPERIMENT /<span> ' + esc(o.mast) + '</span></div><div class="mag-sub">' + esc(o.sub) + '</div></div><div class="mag-count" aria-hidden="true"></div></div>' +
+      '<div class="mag-progress" aria-hidden="true"><i></i></div>' +
+      '<nav class="mag-toc" aria-label="Article parts">' + o.labels.map(function (l, i) { return '<button type="button">' + (i + 1) + ". " + esc(l) + "</button>"; }).join("") + "</nav>" +
+      '<div class="mag-canvas">' + o.paragraphs.map(function (p, i) {
+        return '<section class="slide" aria-label="' + esc(o.labels[i]) + '" hidden><p class="sec-n">Part ' + (i + 1) + " of " + n + '</p><h3 class="slide-title" tabindex="-1">' + esc(o.labels[i]) + '</h3><div class="cols"><div class="body"><p>' + esc(p) + "</p></div>" +
+          (o.quotes[i] ? '<aside class="pull" aria-hidden="true">“' + esc(o.quotes[i]) + "”</aside>" : "") + "</div></section>";
+      }).join("") + "</div>" +
+      '<div class="mag-nav"><button class="btn" type="button" data-prev>' + icon.back + ' Previous</button><span class="hint">← → keys move between parts</span><button class="btn primary" type="button" data-next></button></div>' +
+      '<p class="sr" aria-live="polite"></p>';
+    var slides = B.$$(".slide", el), toc = B.$$(".mag-toc button", el), canvas = B.$(".mag-canvas", el), tocBox = B.$(".mag-toc", el);
+    var prev = B.$("[data-prev]", el), next = B.$("[data-next]", el);
+    function go(i, user) {
+      i = Math.max(0, Math.min(n - 1, i));
+      if (i === cur) return;
+      cur = i; seen[i] = true;
+      slides.forEach(function (s, k) { s.hidden = k !== i; });
+      toc.forEach(function (b, k) { if (k === i) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); b.classList.toggle("seen", !!seen[k]); });
+      B.$(".mag-count", el).textContent = (i + 1) + " / " + n;
+      B.$(".mag-progress i", el).style.width = ((i + 1) / n * 100) + "%";
+      prev.disabled = i === 0;
+      next.innerHTML = (i === n - 1 ? esc(o.endLabel) : "Next: " + esc(o.labels[i + 1])) + " " + icon.arrow;
+      tocBox.scrollLeft = toc[i].offsetLeft - tocBox.offsetLeft - 20;
+      if (!user) return;
+      B.$(".sr", el).textContent = "Part " + (i + 1) + " of " + n + ": " + o.labels[i];
+      try { history.replaceState(null, "", "#" + o.key + "-" + (i + 1)); } catch (e) {}
+      if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: "start" });
+    }
+    prev.addEventListener("click", function () { go(cur - 1, true); });
+    next.addEventListener("click", function () {
+      if (cur < n - 1) return go(cur + 1, true);
+      var t = B.$(o.endHref); if (t) { t.scrollIntoView(); var h = B.$("h2", t); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } }
+    });
+    toc.forEach(function (b, i) { b.addEventListener("click", function () { go(i, true); }); });
+    el.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      e.preventDefault(); go(cur + (e.key === "ArrowRight" ? 1 : -1), true);
+    });
+    var tx = 0, ty = 0;
+    canvas.addEventListener("touchstart", function (e) { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+    canvas.addEventListener("touchend", function (e) {
+      var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+      if (Math.abs(dx) > 70 && Math.abs(dy) < 50) go(cur + (dx < 0 ? 1 : -1), true);
+    });
+    var m = new RegExp("^#" + o.key + "-(\\d+)$").exec(location.hash);
+    go(m ? +m[1] - 1 : 0);
+    if (m) B.jumpTo(el);
   };
 
   /* Gallery art (B.art) and step icons (B.stepIcon) live in assets/js/art.js. */
@@ -198,21 +239,6 @@
     function set(k) { bs.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.k === k); }); out.innerHTML = k === "b" ? before : after; }
     bs.forEach(function (b) { b.addEventListener("click", function () { set(b.dataset.k); }); });
     set("b");
-  };
-
-  B.sourcesList = function (g) {
-    return '<ol class="sources">' + g.sources.map(function (s) {
-      return "<li><span>" + esc(s.text) + (s.url ? ' <a href="' + esc(s.url) + '" target="_blank" rel="noopener">' + esc(s.url) + "</a>" : "") + "</span></li>";
-    }).join("") + "</ol>";
-  };
-
-  B.driveLink = function (slug) {
-    var d = B.drive[slug];
-    return d && d.driveFolderUrl ? '<a href="' + esc(d.driveFolderUrl) + '" target="_blank" rel="noopener">Project folder on Google Drive ' + icon.ext + "</a> (opens only for people it is shared with)" : "";
-  };
-
-  B.consentNote = function (text) {
-    return '<p class="consent">' + icon.info + "<span>" + esc(text || "People before products: this gallery shows only material the team chose to share for the class exhibition. If you appear here and want something changed or removed, contact the course instructor.") + "</span></p>";
   };
 
   B.reflection = function (el, g) {

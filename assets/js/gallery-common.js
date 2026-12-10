@@ -16,9 +16,6 @@
   fill("issue", g.issue.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join(""));
   fill("prompts", B.promptPair(g));
   fill("process", B.processList(g));
-  fill("sources", B.sourcesList(g));
-  fill("credits", esc(g.credits) + (B.driveLink(slug) ? " · " + B.driveLink(slug) : ""));
-  fill("consent", B.consentNote());
 
   var lens = $('[data-fill="lenses"]'); if (lens) B.lensComparison(lens, g);
   var refl = $('[data-fill="reflection"]'); if (refl) B.reflection(refl, g);

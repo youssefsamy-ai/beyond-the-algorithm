@@ -213,3 +213,9 @@ body.g-label{--g:var(--label);--g-ink:#8a5a00;--on-g:#1f2547}
 .diff h4{font-family:var(--sans);font-size:14px;color:var(--muted);margin-bottom:10px}
 .diff ul{margin:0;padding-left:18px;font-family:var(--serif);font-size:16px;display:grid;gap:4px}
 .three .voice-ai1,.three .voice-ai2{font-family:var(--sans);font-size:15.5px;line-height:1.65}
+.pull{font-family:var(--display);font-style:italic;font-size:clamp(22px,2.4vw,31px);line-height:1.28;color:var(--g-ink,var(--ink));border-left:4px solid var(--g);padding:4px 0 4px 22px;position:sticky;top:110px}
+@media (max-width:860px){.pull{position:static;order:-1}}
+.mag .slide:not([hidden]){animation:slide-in .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes slide-in{from{opacity:0;transform:translateX(26px)}}
+#essay,#mag,#magazine{scroll-margin-top:80px}
+@media (max-width:1000px){.mag-canvas::before{display:none}}

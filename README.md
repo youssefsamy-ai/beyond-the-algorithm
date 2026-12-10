@@ -21,8 +21,8 @@ Then open http://localhost:8080. The server supports byte ranges, so the audio p
 
 | What | File |
 |---|---|
-| Drive folder links and every media/document asset (Drive IDs, local files, durations, transcripts, captions) | `assets/data/driveAssets.js` |
-| Questionnaire endpoint (empty means answers stay in the visitor's browser) | `assets/data/driveAssets.js` → `BTA.surveyConfig` |
+| Every recording and photo (files in `media/`, durations, transcripts, captions) | `assets/data/mediaAssets.js` |
+| Questionnaire endpoint (empty means answers stay in the visitor's browser) | `assets/data/mediaAssets.js` → `BTA.surveyConfig` |
 | Gallery text, lenses, letters, labels, AI answers, article, recommendation, sources | `assets/data/galleries.js` |
 | Accessibility article (5 slides) | `assets/data/accessibilityArticle.js` |
 | Listening Room questions, timestamps and transcripts | `assets/data/listeningRoom.js` |
@@ -30,25 +30,16 @@ Then open http://localhost:8080. The server supports byte ranges, so the audio p
 
 Any value left empty (`""` or `null`) shows a labelled "Group evidence to be added" or "Transcript not yet provided" placeholder.
 
-## Still missing
+## Still to add
 
-- **Letters Between Two Worlds:** the bilingual proposal and recording transcripts.
-- **The Listening Room:**
-  - the annotated route map;
-  - captions or a transcript for the podcast episode;
-  - timestamps and transcripts for the AI 1 and AI 2 recordings (the human recording has them).
-- **Beyond the Label:**
-  - AI 1 and AI 2 videos;
-  - a transcript of the human interview;
-  - the matched-prompt bias test (six outputs);
-  - the anti-stereotyping campaign;
-  - two credible sources and the 10 media stereotype examples.
+Copy each file into `media/` (under 100 MB each) and set its `src` in `assets/data/mediaAssets.js`.
+
+- **Letters Between Two Worlds:** transcripts for the three recordings.
+- **The Listening Room:** captions for the podcast episode; timestamps and transcripts for the AI 1 and AI 2 recordings.
+- **Beyond the Label:** captions or a transcript for the interview video, the AI 1 and AI 2 videos, and the anti-stereotyping campaign.
 
 ## Before publishing
 
-- Drive-hosted media only play for visitors who can open the file. For a public site, set each file to "Anyone with the link" (only if sharing is approved). Otherwise visitors see an "Open in Google Drive" link.
-- Confirm public-sharing consent for the following:
-  - Gallery 1 names Rani and shows her photo and podcast.
-  - Gallery 3 shows the interview video, which includes the student's face and voice.
-  - The Listening Room plays the human participant's voice (approved; labelled "Human participant").
-- Deploy to any static host that serves byte ranges, such as Netlify, GitHub Pages or Cloudflare Pages. The `media/` folder must be uploaded with the site.
+- The site contains no cloud-storage links: every recording is served from `media/`, so anyone with the link can play and download it.
+- Confirm public-sharing consent for Rani's name, photo and podcast, for the Gallery 3 student's face and voice, and for the Listening Room recording.
+- Publish with `.\publish "what changed"`.

@@ -179,7 +179,7 @@
     audio.addEventListener("timeupdate", function () { if (segEnd != null && audio.currentTime >= segEnd) { audio.pause(); segEnd = null; $("#lr-status").textContent = "End of this answer. Replay it, or switch source to hear another version."; } });
     audio.addEventListener("play", function () { $("#lr-wave").classList.add("playing"); });
     audio.addEventListener("pause", function () { $("#lr-wave").classList.remove("playing"); });
-    audio.addEventListener("error", function () { $("#lr-status").textContent = "This recording could not be loaded. Check the file path in assets/data/driveAssets.js."; });
+    audio.addEventListener("error", function () { $("#lr-status").textContent = "This recording could not be loaded."; });
   }
   var playerFor = null;
 
@@ -261,8 +261,6 @@
 
   /* ---------------- outputs on the page ---------------- */
   $("#episode").innerHTML = B.media(B.asset(slug, "g2-episode")) + '<p class="muted" style="margin-top:10px;font-size:14.5px">' + esc(B.asset(slug, "g2-episode").description) + " Transcript and captions for the episode are not yet provided.</p>";
-  var rm = B.asset(slug, "g2-routemap");
-  $("#routemap").innerHTML = (rm && (rm.src || rm.driveId)) ? B.media(rm) : B.placeholder("Annotated route map to be added", " The brief asks for a map of one audited campus route (entrances, ramps, lifts, doors, signage, toilets), photographing locations, not people.");
   var bt = $("#barrier"), bm = $("#barrier-msg"); bt.value = B.store.get("barrier", "");
   bt.addEventListener("input", function () { bm.textContent = B.store.set("barrier", bt.value) ? "Saved on this device only." : "Could not save in this browser."; });
 
@@ -275,6 +273,6 @@
 
   /* ---------------- initial slide from URL ---------------- */
   var m = /^#article-(\d)$/.exec(location.hash);
-  if (m) { go(+m[1] - 1); setTimeout(function () { $("#article").scrollIntoView(); }, 50); }
+  if (m) { go(+m[1] - 1); B.jumpTo($("#magazine")); }
   else { cur = -1; go(0); try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {} }
 })();

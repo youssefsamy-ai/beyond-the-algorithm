@@ -1,5 +1,5 @@
 /* The Listening Room's magazine article. Wording is the group's own
-   (Drive: "The Listening Room: Magazine Article"); it is only split into
+   ("The Listening Room: Magazine Article"); it is only split into
    paragraphs here. Callouts quote phrases that appear in the article. */
 window.BTA = window.BTA || {};
 
