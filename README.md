@@ -1,4 +1,4 @@
-# Beyond the Algorithm — The Humans Experiment
+# Beyond the Algorithm — The Human Experiment
 
 A static exhibition website with four pages. It needs no build step and no dependencies.
 

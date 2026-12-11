@@ -4,7 +4,7 @@ window.BTA = window.BTA || {};
 BTA.exhibition = {
   wordmark: "BEYOND THE ALGORITHM",
   title: "When Artificial Intelligence Meets Human Intelligence",
-  subtitle: "The Humans Experiment",
+  subtitle: "The Human Experiment",
   hook: "Three voices. One question: who gets the story right?",
   centralQuestion:
     "When AI is asked to represent a human experience, what does it understand, what does it assume, and what can only be learned by listening to people?",
